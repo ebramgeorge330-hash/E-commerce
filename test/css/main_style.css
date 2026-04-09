@@ -1,0 +1,249 @@
+/* 1. الإعدادات العامة */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: #f8fafc;
+    direction: rtl;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+a { text-decoration: none; transition: 0.3s; }
+ul { list-style: none; }
+
+/* 2. الـ Navbar المطور (حل مشكلة الزحمة) */
+.navbar {
+    background-color: #ffffff;
+    height: 85px;
+    padding: 0 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    gap: 15px; /* مسافة أمان لمنع التداخل */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap; /* يمنع اللوجو يتقسم على سطرين */
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+    margin-right: 10px;
+}
+
+.nav-links a {
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap; /* حل مشكلة تداخل الكلمات */
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #2563eb;
+}
+
+/* شريط البحث (يملأ الفراغ في النص) */
+.search-container {
+    flex-grow: 1;
+    max-width: 350px;
+}
+
+.search-bar {
+    display: flex;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+    padding: 4px 12px;
+    border: 1px solid #e2e8f0;
+    align-items: center;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    padding: 8px;
+    width: 100%;
+    font-family: 'Cairo';
+    outline: none;
+    font-size: 0.9rem;
+}
+
+/* الأكشنز (السلة والحساب) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
+
+.icon-link {
+    color: #475569;
+    position: relative;
+    display: flex;
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 5px;
+    border-radius: 50px;
+}
+
+.btn-user {
+    background: #2563eb;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 3. الـ Hero Section */
+.hero {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    padding: 50px 5%;
+    color: white;
+    text-align: center;
+}
+
+.hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 10px; }
+.hero p { font-size: 1rem; opacity: 0.9; margin-bottom: 20px; }
+
+/* 4. التصنيفات */
+.section-title {
+    text-align: center;
+    margin: 40px 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    padding: 0 5%;
+}
+
+.cat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.cat-card:hover { transform: translateY(-5px); border-color: #2563eb; }
+.cat-card span { font-size: 2.5rem; color: #2563eb; }
+
+/* 5. شبكة المنتجات (المكان اللي بيظهر فيه الـ PHP) */
+.container { padding: 40px 5%; }
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover { box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+
+.product-image {
+    height: 220px;
+    background: #fdfdfd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* عشان الصورة متتمطش */
+}
+
+.tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #2563eb;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.7rem;
+}
+
+.product-info { padding: 15px; }
+
+.category-name { font-size: 0.75rem; color: #64748b; }
+
+.product-info h3 { font-size: 1rem; margin: 8px 0; color: #1e293b; }
+
+.price-box { font-size: 1.2rem; font-weight: 800; color: #2563eb; margin: 10px 0; }
+
+.add-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #2563eb;
+    font-family: 'Cairo';
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.add-btn:hover { background: #2563eb; color: white; }
+
+/* 6. الفوتر */
+.footer {
+    background: #1e293b;
+    color: white;
+    padding: 40px 5% 20px;
+    margin-top: 50px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+    margin-top: 20px;
+    font-size: 0.8rem;
+}
